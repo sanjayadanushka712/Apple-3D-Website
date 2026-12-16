@@ -1,24 +1,95 @@
 "use client"
 
 import * as React from "react"
-import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
 
-function ThemeProvider({
-  children,
-  ...props
-}: React.ComponentProps<typeof NextThemesProvider>) {
+type Theme = "dark" | "light" | "system"
+
+type ThemeContextValue = {
+  theme: Theme
+  resolvedTheme: "dark" | "light"
+  setTheme: (theme: Theme) => void
+}
+
+const ThemeContext = React.createContext<ThemeContextValue | undefined>(
+  undefined
+)
+
+const STORAGE_KEY = "theme"
+
+function getSystemTheme(): "dark" | "light" {
+  if (typeof window === "undefined") return "light"
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light"
+}
+
+function getStoredTheme(): Theme {
+  if (typeof window === "undefined") return "system"
+  const stored = window.localStorage.getItem(STORAGE_KEY)
+  if (stored === "light" || stored === "dark" || stored === "system") {
+    return stored
+  }
+  return "system"
+}
+
+function applyTheme(theme: Theme) {
+  const root = document.documentElement
+  const resolved = theme === "system" ? getSystemTheme() : theme
+
+  root.classList.toggle("dark", resolved === "dark")
+  root.style.colorScheme = resolved
+  return resolved
+}
+
+function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const [theme, setThemeState] = React.useState<Theme>("system")
+  const [resolvedTheme, setResolvedTheme] = React.useState<"dark" | "light">(
+    "light"
+  )
+
+  React.useEffect(() => {
+    const stored = getStoredTheme()
+    setThemeState(stored)
+    setResolvedTheme(applyTheme(stored))
+  }, [])
+
+  React.useEffect(() => {
+    const media = window.matchMedia("(prefers-color-scheme: dark)")
+    const onChange = () => {
+      if (theme === "system") {
+        setResolvedTheme(applyTheme("system"))
+      }
+    }
+
+    media.addEventListener("change", onChange)
+    return () => media.removeEventListener("change", onChange)
+  }, [theme])
+
+  const setTheme = React.useCallback((next: Theme) => {
+    setThemeState(next)
+    window.localStorage.setItem(STORAGE_KEY, next)
+    setResolvedTheme(applyTheme(next))
+  }, [])
+
+  const value = React.useMemo(
+    () => ({ theme, resolvedTheme, setTheme }),
+    [theme, resolvedTheme, setTheme]
+  )
+
   return (
-    <NextThemesProvider
-      attribute="class"
-      defaultTheme="system"
-      enableSystem
-      disableTransitionOnChange
-      {...props}
-    >
+    <ThemeContext.Provider value={value}>
       <ThemeHotkey />
       {children}
-    </NextThemesProvider>
+    </ThemeContext.Provider>
   )
+}
+
+function useTheme() {
+  const context = React.useContext(ThemeContext)
+  if (!context) {
+    throw new Error("useTheme must be used within a ThemeProvider")
+  }
+  return context
 }
 
 function isTypingTarget(target: EventTarget | null) {

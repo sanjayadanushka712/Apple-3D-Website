@@ -1,57 +1,35 @@
-import hero from "/assets/images/hero.jpeg";
+// Images live in public/images (served as /images/*)
+export const heroImg = "/images/hero.jpeg";
 
-export const heroImg = hero;
+// Google Drive file links converted to direct-download URLs.
+// NOTE: For large files, Drive may show a virus-scan confirmation page which can
+// prevent <video> streaming. If a video doesn't load, download it into
+// public/assets/videos/ with the same filename and use the local path instead.
+const gdrive = (id) => `https://drive.google.com/uc?export=download&id=${id}`;
 
-import hmv from "/assets/videos/hero.mp4";
-import smallmv from "/assets/videos/smallHero.mp4";
-import highlightFirstmv from "/assets/videos/highlight-first.mp4";
-import highlightSectmv from "/assets/videos/hightlight-third.mp4";
-import highlightThirdmv from "/assets/videos/hightlight-sec.mp4";
-import highlightFourthmv from "/assets/videos/hightlight-fourth.mp4";
-import exploremv from "/assets/videos/explore.mp4";
-import framemv from "/assets/videos/frame.mp4";
+export const heroVideo = gdrive("1EPlNcr3LdK_e5yLtA3-pxFlO08M3A0gk"); // hero.mp4
+export const smallHeroVideo = gdrive("1gAP0yfbEzsl7b04ZE2YvjsXFIgaJOEba"); // smallHero.mp4
+export const highlightFirstVideo = gdrive("170ri9Qdrbxd64aslnJNIRk7ukmtQ92Or"); // highlight-first.mp4
+export const highlightSecondVideo = gdrive("15AKP3Y0PectxjyzzJYoJ4FVEwW-tpCrg"); // hightlight-third.mp4
+export const highlightThirdVideo = gdrive("1iTFp1cTxfOeuxRRGKZBwG3zVsppRSSSW"); // hightlight-sec.mp4
+export const highlightFourthVideo = gdrive("1pDXDs1YnlPGTNNqNFRRYa3KyF6TApFSp"); // hightlight-fourth.mp4
+export const exploreVideo = gdrive("1Obvhy-lZCuwb5jjsK6o5tz4qu_7SEYfY"); // explore.mp4
+export const frameVideo = gdrive("1Sfx-L1HAHB29R_aZtM5S5qD3_l6KcJmn"); // frame.mp4
 
-import apple from "/assets/images/apple.svg";
-import search from "/assets/images/search.svg";
-import bag from "/assets/images/bag.svg";
-import watch from "/assets/images/watch.svg";
-import right from "/assets/images/right.svg";
-import replay from "/assets/images/replay.svg";
-import play from "/assets/images/play.svg";
-import pause from "/assets/images/pause.svg";
+export const appleImg = "/images/apple.svg";
+export const searchImg = "/images/search.svg";
+export const bagImg = "/images/bag.svg";
+export const watchImg = "/images/watch.svg";
+export const rightImg = "/images/right.svg";
+export const replayImg = "/images/replay.svg";
+export const playImg = "/images/play.svg";
+export const pauseImg = "/images/pause.svg";
 
-import yellow from "/assets/images/yellow.jpg";
-import blue from "/assets/images/blue.jpg";
-import white from "/assets/images/white.jpg";
-import black from "/assets/images/black.jpg";
-import explore1 from "/assets/images/explore1.jpg";
-import explore2 from "/assets/images/explore2.jpg";
-import chip from "/assets/images/chip.jpeg";
-import frame from "/assets/images/frame.png";
-
-export const heroVideo = hmv;
-export const smallHeroVideo = smallmv;
-export const highlightFirstVideo = highlightFirstmv;
-export const highlightSecondVideo = highlightSectmv;
-export const highlightThirdVideo = highlightThirdmv;
-export const highlightFourthVideo = highlightFourthmv;
-export const exploreVideo = exploremv;
-export const frameVideo = framemv;
-
-export const appleImg = apple;
-export const searchImg = search;
-export const bagImg = bag;
-export const watchImg = watch;
-export const rightImg = right;
-export const replayImg = replay;
-export const playImg = play;
-export const pauseImg = pause;
-
-export const yellowImg = yellow;
-export const blueImg = blue;
-export const whiteImg = white;
-export const blackImg = black;
-export const explore1Img = explore1;
-export const explore2Img = explore2;
-export const chipImg = chip;
-export const frameImg = frame;
+export const yellowImg = "/images/yellow.jpg";
+export const blueImg = "/images/blue.jpg";
+export const whiteImg = "/images/white.jpg";
+export const blackImg = "/images/black.jpg";
+export const explore1Img = "/images/explore1.jpg";
+export const explore2Img = "/images/explore2.jpg";
+export const chipImg = "/images/chip.jpeg";
+export const frameImg = "/images/frame.png";
