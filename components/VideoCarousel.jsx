@@ -6,6 +6,13 @@ import { ScrollTrigger } from "gsap/all";
 gsap.registerPlugin(ScrollTrigger);
 import { useEffect, useRef, useState } from "react";
 
+const getProgressBarWidth = () => {
+  if (typeof window === "undefined") return "4vw";
+  if (window.innerWidth < 760) return "10vw";
+  if (window.innerWidth < 1200) return "10vw";
+  return "4vw";
+};
+
 import { hightlightsSlides } from "../constants";
 import { pauseImg, playImg, replayImg } from "../utils";
 
@@ -66,12 +73,7 @@ const VideoCarousel = () => {
 
             // set the width of the progress bar
             gsap.to(videoDivRef.current[videoId], {
-              width:
-                window.innerWidth < 760
-                  ? "10vw" // mobile
-                  : window.innerWidth < 1200
-                  ? "10vw" // tablet
-                  : "4vw", // laptop
+              width: getProgressBarWidth(),
             });
 
             // set the background color of the progress bar

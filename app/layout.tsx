@@ -1,5 +1,4 @@
 import { Geist, Geist_Mono } from "next/font/google"
-import Script from "next/script"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
@@ -34,20 +33,26 @@ export default function RootLayout({
         geist.variable
       )}
     >
+      <head>
+        <script
+          id="theme-init"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{
+            __html: `(function () {
+  try {
+    var stored = localStorage.getItem("theme");
+    var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var theme = stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
+    var resolved = theme === "system" ? (systemDark ? "dark" : "light") : theme;
+    var root = document.documentElement;
+    root.classList.toggle("dark", resolved === "dark");
+    root.style.colorScheme = resolved;
+  } catch (e) {}
+})();`,
+          }}
+        />
+      </head>
       <body>
-        <Script id="theme-init" strategy="beforeInteractive">{`
-          (function () {
-            try {
-              var stored = localStorage.getItem("theme");
-              var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-              var theme = stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
-              var resolved = theme === "system" ? (systemDark ? "dark" : "light") : theme;
-              var root = document.documentElement;
-              root.classList.toggle("dark", resolved === "dark");
-              root.style.colorScheme = resolved;
-            } catch (e) {}
-          })();
-        `}</Script>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

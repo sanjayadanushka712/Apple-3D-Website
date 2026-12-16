@@ -22,6 +22,9 @@
 .DS_Store
 *.pem
 
+# local video assets (download separately)
+public/assets/videos/*.mp4
+
 # debug
 npm-debug.log*
 yarn-debug.log*

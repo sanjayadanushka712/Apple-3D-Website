@@ -1,20 +1,17 @@
 // Images live in public/images (served as /images/*)
 export const heroImg = "/images/hero.jpeg";
 
-// Google Drive file links converted to direct-download URLs.
-// NOTE: For large files, Drive may show a virus-scan confirmation page which can
-// prevent <video> streaming. If a video doesn't load, download it into
-// public/assets/videos/ with the same filename and use the local path instead.
-const gdrive = (id) => `https://drive.google.com/uc?export=download&id=${id}`;
+// Prefer local videos from public/assets/videos for reliable streaming.
+// (Google Drive links can redirect / require confirmation and break <video> playback.)
+export const heroVideo = "/assets/videos/hero.mp4";
+export const smallHeroVideo = "/assets/videos/smallHero.mp4";
+export const highlightFirstVideo = "/assets/videos/highlight-first.mp4";
+export const highlightSecondVideo = "/assets/videos/hightlight-third.mp4";
+export const highlightThirdVideo = "/assets/videos/hightlight-sec.mp4";
+export const highlightFourthVideo = "/assets/videos/hightlight-fourth.mp4";
 
-export const heroVideo = gdrive("1EPlNcr3LdK_e5yLtA3-pxFlO08M3A0gk"); // hero.mp4
-export const smallHeroVideo = gdrive("1gAP0yfbEzsl7b04ZE2YvjsXFIgaJOEba"); // smallHero.mp4
-export const highlightFirstVideo = gdrive("170ri9Qdrbxd64aslnJNIRk7ukmtQ92Or"); // highlight-first.mp4
-export const highlightSecondVideo = gdrive("15AKP3Y0PectxjyzzJYoJ4FVEwW-tpCrg"); // hightlight-third.mp4
-export const highlightThirdVideo = gdrive("1iTFp1cTxfOeuxRRGKZBwG3zVsppRSSSW"); // hightlight-sec.mp4
-export const highlightFourthVideo = gdrive("1pDXDs1YnlPGTNNqNFRRYa3KyF6TApFSp"); // hightlight-fourth.mp4
-export const exploreVideo = gdrive("1Obvhy-lZCuwb5jjsK6o5tz4qu_7SEYfY"); // explore.mp4
-export const frameVideo = gdrive("1Sfx-L1HAHB29R_aZtM5S5qD3_l6KcJmn"); // frame.mp4
+export const exploreVideo = "/assets/videos/explore.mp4";
+export const frameVideo = "/assets/videos/frame.mp4";
 
 export const appleImg = "/images/apple.svg";
 export const searchImg = "/images/search.svg";
