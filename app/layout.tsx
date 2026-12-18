@@ -2,14 +2,14 @@ import { Geist, Geist_Mono } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
+import { ThemeScript } from "@/components/theme-script"
 import type { Metadata } from "next"
+
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
 
 export const metadata: Metadata = {
   title: "Apple Iphone",
   icons: { icon: "/apple.svg" },
-
-  // description: "Your description",
 }
 
 const fontMono = Geist_Mono({
@@ -34,23 +34,7 @@ export default function RootLayout({
       )}
     >
       <head>
-        <script
-          id="theme-init"
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{
-            __html: `(function () {
-  try {
-    var stored = localStorage.getItem("theme");
-    var systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    var theme = stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
-    var resolved = theme === "system" ? (systemDark ? "dark" : "light") : theme;
-    var root = document.documentElement;
-    root.classList.toggle("dark", resolved === "dark");
-    root.style.colorScheme = resolved;
-  } catch (e) {}
-})();`,
-          }}
-        />
+        <ThemeScript />
       </head>
       <body>
         <ThemeProvider>{children}</ThemeProvider>
