@@ -1,13 +1,22 @@
-import { Html } from "@react-three/drei"
-import React from "react"
+"use client"
 
+import { useProgress } from "@react-three/drei"
+
+// Plain DOM overlay rendered outside the R3F Canvas. Using drei's <Html> inside
+// a Suspense fallback mounts/unmounts a separate React root during render, which
+// triggers React 19's "synchronously unmount a root while rendering" error.
 const Loader = () => {
+  const { active, progress } = useProgress()
+
+  if (!active) return null
+
   return (
-    <Html>
-      <div className="absolute top-0 left-0 flex h-full w-full items-center justify-center">
-        <div className="h-[10vw] w-[10vw] rounded-full">Loading...</div>
+    <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+      <div className="flex flex-col items-center gap-3 text-sm text-white/70">
+        <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/20 border-t-white" />
+        <span>Loading... {Math.round(progress)}%</span>
       </div>
-    </Html>
+    </div>
   )
 }
 

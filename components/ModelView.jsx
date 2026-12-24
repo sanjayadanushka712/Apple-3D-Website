@@ -4,7 +4,6 @@ import { OrbitControls, PerspectiveCamera, View } from "@react-three/drei"
 import { Suspense } from "react"
 import * as THREE from "three"
 import Lights from "./Lights"
-import Loader from "./Loader"
 import Iphone from "./Iphone"
 
 const ModelView = ({
@@ -47,7 +46,7 @@ const ModelView = ({
         name={index === 1 ? "small" : "large"}
         position={[0, 0, 0]}
       >
-        <Suspense fallback={Loader}>
+        <Suspense fallback={null}>
           <Iphone
             scale={index === 1 ? [15, 15, 15] : [17, 17, 17]}
             item={item}

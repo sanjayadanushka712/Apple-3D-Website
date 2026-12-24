@@ -187,11 +187,14 @@ canvas {
   }
 
   .section-heading {
-    @apply mb-5 translate-y-20 text-3xl font-medium text-gray opacity-0 md:text-5xl lg:mb-0 lg:text-6xl;
+    /* Use transform (not Tailwind v4's `translate` property) so GSAP's `y` animates it cleanly. */
+    @apply mb-5 text-3xl font-medium text-gray opacity-0 md:text-5xl lg:mb-0 lg:text-6xl;
+    transform: translateY(5rem);
   }
 
   .feature-text {
-    @apply max-w-md translate-y-25 text-lg font-semibold text-gray opacity-0 md:text-xl;
+    @apply max-w-md text-lg font-semibold text-gray opacity-0 md:text-xl;
+    transform: translateY(6.25rem);
   }
 
   .feature-text-container {
@@ -199,7 +202,9 @@ canvas {
   }
 
   .feature-video {
-    @apply h-full w-full scale-150 object-cover object-center opacity-0;
+    /* transform (not Tailwind v4's `scale` property) so GSAP's `scale` animates it. */
+    @apply h-full w-full object-cover object-center;
+    transform: scale(1.5);
   }
 
   .feature-video-container {
@@ -207,7 +212,8 @@ canvas {
   }
 
   .link {
-    @apply flex translate-y-20 cursor-pointer items-center text-xl text-blue opacity-0 hover:underline;
+    @apply flex cursor-pointer items-center text-xl text-blue opacity-0 hover:underline;
+    transform: translateY(5rem);
   }
 
   .control-btn {
@@ -247,6 +253,12 @@ canvas {
   }
 
   .g_fadeIn {
-    @apply translate-y-25 opacity-0;
+    @apply opacity-0;
+    transform: translateY(6.25rem);
+  }
+
+  .g_grow {
+    @apply opacity-0;
+    transform: scale(1.5);
   }
 }

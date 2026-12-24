@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react"
 import gsap from "gsap"
 import ModelView from "./ModelView"
 import ModelErrorBoundary from "./ModelErrorBoundary"
+import Loader from "./Loader"
 import React, { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { yellowImg } from "@/utils"
 import * as THREE from "three"
@@ -88,11 +89,13 @@ const Model = () => {
         </h1>
         <div className="mt-5 flex flex-col items-center">
           <div className="relative h-[75vh] w-full overflow-hidden md:h-[90vh]">
+            <Loader />
             <ModelErrorBoundary
               fallback={
                 <div className="flex h-full w-full items-center justify-center text-center text-sm text-white/60">
                   3D model unavailable. Add{" "}
-                  <code className="mx-1">public/models/scene.glb</code> to enable it.
+                  <code className="mx-1">public/models/scene.glb</code> to
+                  enable it.
                 </div>
               }
             >
